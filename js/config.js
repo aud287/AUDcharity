@@ -1,7 +1,7 @@
 /* ===== إعدادات الموقع (عدّلها من هنا) ===== */
 window.CHARITY = {
   /* رابط الباك إند (Google Apps Script Web App). لو سيبته فاضي الموقع بيشتغل في "وضع تجريبي" على جهازك فقط (مفتاح الأدمن: demo) */
-  backend: "",
+  backend: "https://script.google.com/macros/s/AKfycbxequtHxGQxBPWBhyWtIphXQVKW2rYoRIHOAw7YO0Ftul_jLSKUEy7Q2RzET5rPvCO8rw/exec",
 
   title: "المشروع الخيري للدفعة",
   subtitle: "طب الأزهر دمياط · دفعة 28 بنين 7 بنات",
