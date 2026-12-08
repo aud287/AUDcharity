@@ -1,4 +1,4 @@
-/* app.js: states (before / live / ended), live total + percentage ring, donors list, payment numbers, admin panel.
+/* app.js: states (before / live / ended), live total + percentage bar, donors list, payment numbers, admin panel.
    With no backend link in config.js it runs a local DEMO (data kept in this browser only, admin key: demo). */
 (function(){
 'use strict';
@@ -38,7 +38,7 @@ async function getPub(){if(!CFG.backend)return demo('pub');const u=CFG.backend+(
 
 /* ================= state ================= */
 let KEY='';try{KEY=sessionStorage.getItem('aud_charity_key')||''}catch(e){}
-let DATA=null,skew=0,timer=0,bed=null,shown={amt:0,pct:0},lastN=0,lastCount=-1;
+let DATA=null,skew=0,timer=0,shown={amt:0,pct:0},lastN=0,lastCount=-1;
 const nowS=()=>Date.now()+skew;
 
 async function refresh(){let d;try{d=KEY?await call('adm',{key:KEY}):await getPub();if(KEY&&d&&!d.ok){KEY='';try{sessionStorage.removeItem('aud_charity_key')}catch(e){}d=await getPub()}}catch(e){return schedule()}
@@ -61,8 +61,8 @@ function gate(d){$('#live').hidden=true;const g=$('#gate');g.hidden=false;const 
 function countTo(el,from,to,dur,f){if(reduce||from===to){el.textContent=f(to);return}const t0=performance.now();(function s(t){const u=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-u,3);el.textContent=f(from+(to-from)*e);if(u<1)requestAnimationFrame(s)})(t0)}
 function live(d){$('#gate').hidden=true;$('#live').hidden=false;
  const total=+d.total||0,pct=+d.pct||0;countTo($('#amt'),shown.amt,total,1400,fmt);shown.amt=total;
- const fg=$('#rgFg'),C=377;fg.style.strokeDashoffset=String(C*(1-pct/100));countTo($('#pct'),shown.pct,pct,1500,v=>(Math.round(v*10)/10).toString());shown.pct=pct;
- note(d);donors(d);if(!bed)mount()}
+ $('#barFg').style.width=pct+'%';$('#bar').setAttribute('aria-valuenow',String(pct));countTo($('#pct'),shown.pct,pct,1500,v=>(Math.round(v*10)/10).toString());shown.pct=pct;
+ note(d);donors(d)}
 function note(d){const e=$('#eventNote');if(!d.start||!d.end){e.hidden=true;return}e.hidden=false;const n=Math.max(1,Math.round((d.end-d.start)/DAY));
  e.innerHTML=`حدثٌ لمدة <b>${DW[n]||n+' أيام'}</b>، من يوم <b>${dayName(d.start)}</b> إلى يوم <b>${dayName(d.end)}</b>. نحاول خلاله أن نجمع أكبر قدرٍ ممكن من التبرعات قبل بداية السنة الجديدة.`}
 function donors(d){const dl=$('#dl'),list=d.donors||[],adm=!!d.admin,cnt=d.count!=null?d.count:list.length;
@@ -85,9 +85,6 @@ async function delDonation(x){if(!confirm(`حذف التبرع رقم ${x.n} (${
   b.innerHTML=`<span class="pic">${ICON[p.brand]||ICON.vf}</span><span class="pn"><b></b><span class="num"></span><em class="pc">اضغط للنسخ</em></span>`;b.querySelector('b').textContent=p.name;b.querySelector('.num').textContent=p.num;
   b.onclick=async()=>{try{await navigator.clipboard.writeText(p.num)}catch(e){const x=document.createElement('textarea');x.value=p.num;x.style.cssText='position:fixed;opacity:0';document.body.append(x);x.select();try{document.execCommand('copy')}catch(_){}x.remove()}
    b.classList.add('done');b.querySelector('.pc').textContent='تم النسخ ✓';toast('تم نسخ الرقم ✓');setTimeout(()=>{b.classList.remove('done');b.querySelector('.pc').textContent='اضغط للنسخ'},1800)};g.append(b)})})();
-function mount(){const small=innerWidth<700;bed=window.ICUBed&&ICUBed.create($('#bed'),{maxDpr:small?1.5:2,fps:small?45:60});
- if(!bed){$('#nogl').hidden=false;$('#hint').hidden=true;bed=0;return}
- $('#bed').addEventListener('bed-lost',()=>{$('#nogl').hidden=false});$('#bed').addEventListener('pointerdown',()=>{$('#hint').style.opacity=0},{once:true});bed.start()}
 
 /* ================= admin ================= */
 const login=$('#login');
