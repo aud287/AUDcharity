@@ -1,8 +1,7 @@
-حط ملفات خط ثمانية (Thmanyah) هنا بالأسماء دي بالظبط (أي امتداد من: woff2 / otf / ttf):
+حط ملفات خط Montserrat Arabic هنا بالأسماء دي بالظبط (أي امتداد من: woff2 / otf / ttf):
 
-  ThmanyahSans-Regular    ThmanyahSans-Medium    ThmanyahSans-Bold    ThmanyahSans-Black
-  ThmanyahSerifDisplay-Bold    ThmanyahSerifDisplay-Black      (للعناوين والأرقام الكبيرة)
+  MontserratArabic-Regular    MontserratArabic-Medium    MontserratArabic-SemiBold    MontserratArabic-Bold
 
-مثال: fonts/ThmanyahSans-Regular.woff2
+مثال: fonts/MontserratArabic-Bold.woff2
 لو أسماء الملفات اللي نزلتها مختلفة، غيّر الأسماء أو عدّل أول سطور css/style.css (@font-face).
-لحد ما تحطهم، الموقع بيشتغل بخط عربي احتياطي (Tajawal).
+لحد ما تحطهم، الموقع بيشتغل بـ Montserrat (للأرقام والحروف اللاتينية) + Tajawal للعربي، والاتنين بيتحملوا من Google Fonts (شوف index.html).

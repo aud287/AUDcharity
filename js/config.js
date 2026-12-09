@@ -1,7 +1,11 @@
 /* ===== إعدادات الموقع (عدّلها من هنا) ===== */
 window.CHARITY = {
   /* رابط الباك إند (Google Apps Script Web App). لو سيبته فاضي الموقع بيشتغل في "وضع تجريبي" على جهازك فقط (مفتاح الأدمن: demo) */
-  backend: "https://script.google.com/macros/s/AKfycby90R_y-QNu7f5h2E0lTU1uJE5cXeid3XilyU51-XmaYh9WDaFNiSe9gnwklr1smmqb/exec",
+  backend: "https://script.google.com/macros/s/AKfycbz4xbebP0UAC2wqI7pxhIXBveZebnKEV8RvyIta9LxLvjDIvcAzc2WLTG9UKgvYFFEIjQ/exec",
+
+  /* إعادة الحدث من جديد: غيّر الرقم هنا (event-2, event-3 ...) وارفع الملف. الحدث الجديد يبدأ فاضي ومستني تضبط تواريخه وهدفه
+     من لوحة الأدمن. بيانات الحدث القديم بتفضل محفوظة في الشيت (ترجّع الـ id القديم لو عايز تشوفها). حروف إنجليزي وأرقام و - _ بس. */
+  eventId: "event-1",
 
   title: "المشروع الخيري للدفعة",
   subtitle: "طب الأزهر دمياط · دفعة 28 بنين 7 بنات",

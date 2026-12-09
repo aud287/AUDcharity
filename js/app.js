@@ -11,7 +11,9 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let tt=0;function toast(m,ms){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),ms||2600)}
 
 /* ================= data layer ================= */
-const DEMO_KEY='aud_charity_demo_v1';
+/* eventId من config.js: غيّره عشان تبدأ الحدث من جديد (بياناته منفصلة عن الحدث القديم) */
+const EV=/^[\w-]{1,40}$/.test(CFG.eventId||'')?CFG.eventId:'event-1';
+const DEMO_KEY=EV==='event-1'?'aud_charity_demo_v1':'aud_charity_demo_v1_'+EV;
 function demoLoad(){try{const j=JSON.parse(localStorage.getItem(DEMO_KEY));if(j&&j.cfg)return j}catch(e){}
  const n=Date.now(),d={cfg:{start:n-36e5,end:n+2*DAY,initial:12500,goal:60000},donors:[],seq:0};[250,100,500,50,1000,200,75].forEach((a,i)=>d.donors.push({id:'d'+(++d.seq),a,t:n-(7-i)*6e5}));demoSave(d);return d}
 const demoSave=d=>{try{localStorage.setItem(DEMO_KEY,JSON.stringify(d))}catch(e){}};
@@ -33,8 +35,8 @@ function demo(a,p){const d=demoLoad(),now=Date.now();
   d.cfg={start:s,end:e,initial:i,goal:g};demoSave(d)}
  return demoView(d,true)}
 async function call(a,p){if(!CFG.backend)return demo(a,p||{});
- const r=await fetch(CFG.backend,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action:a},p||{}))});return r.json()}
-async function getPub(){if(!CFG.backend)return demo('pub');const u=CFG.backend+(CFG.backend.includes('?')?'&':'?')+'t='+Date.now();const r=await fetch(u);return r.json()}
+ const r=await fetch(CFG.backend,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action:a,event:EV},p||{}))});return r.json()}
+async function getPub(){if(!CFG.backend)return demo('pub');const u=CFG.backend+(CFG.backend.includes('?')?'&':'?')+'event='+encodeURIComponent(EV)+'&t='+Date.now();const r=await fetch(u);return r.json()}
 
 /* ================= state ================= */
 let KEY='';try{KEY=sessionStorage.getItem('aud_charity_key')||''}catch(e){}
