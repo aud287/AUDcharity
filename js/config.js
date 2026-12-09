@@ -1,7 +1,7 @@
 /* ===== إعدادات الموقع (عدّلها من هنا) ===== */
 window.CHARITY = {
   /* رابط الباك إند (Google Apps Script Web App). لو سيبته فاضي الموقع بيشتغل في "وضع تجريبي" على جهازك فقط (مفتاح الأدمن: demo) */
-  backend: "https://script.google.com/macros/s/AKfycbz4xbebP0UAC2wqI7pxhIXBveZebnKEV8RvyIta9LxLvjDIvcAzc2WLTG9UKgvYFFEIjQ/exec",
+  backend: "https://script.google.com/macros/s/AKfycbyN5OtwbE_ZQXfYoVy1YMUU0wqXUe38RGoSDs_I3prqpOUjlfYpkA1oYBh46CelZ9OSgA/exec",
 
   /* إعادة الحدث من جديد: غيّر الرقم هنا (event-2, event-3 ...) وارفع الملف. الحدث الجديد يبدأ فاضي ومستني تضبط تواريخه وهدفه
      من لوحة الأدمن. بيانات الحدث القديم بتفضل محفوظة في الشيت (ترجّع الـ id القديم لو عايز تشوفها). حروف إنجليزي وأرقام و - _ بس. */
