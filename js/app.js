@@ -69,7 +69,7 @@ function donors(d){const dl=$('#dl'),list=d.donors||[],adm=!!d.admin,cnt=d.count
  $('#dcnt').textContent=!cnt?'':cnt===1?'متبرع واحد':cnt===2?'متبرعان':`${cnt} ${cnt>10?'متبرعًا':'متبرعين'}`;$('#dEmpty').hidden=!!list.length;
  const fresh=lastCount>=0&&cnt>lastCount;dl.replaceChildren();
  list.forEach(x=>{const li=document.createElement('li');if(fresh&&x.n>lastN)li.classList.add('new');
-  li.innerHTML=`<span class="n">#${x.n}</span><span class="a">${fmt(x.a)}<small>جنيه</small></span>`;
+  li.innerHTML=`<span class="n">#${x.n}</span><span class="a"><small>جنيه</small><span>${fmt(x.a)}</span></span>`;
   if(adm&&x.id){const b=document.createElement('button');b.type='button';b.className='x';b.textContent='✕';b.title='حذف هذا التبرع';b.onclick=()=>delDonation(x);li.append(b)}dl.append(li)});
  lastN=list.length?Math.max(...list.map(x=>x.n)):0;lastCount=cnt;if(fresh)dl.scrollTop=0;listArrow()}
 function listArrow(){const dl=$('#dl'),more=dl.scrollHeight-dl.scrollTop-dl.clientHeight>10;$('#dlDown').hidden=!more;dl.classList.toggle('end',!more)}

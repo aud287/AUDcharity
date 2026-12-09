@@ -36,29 +36,47 @@
         <p class="event glass" id="eventNote"></p>
       </div>
       <div class="stage" id="stage">
+        <svg class="floor" viewBox="0 0 1200 818" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <defs>
+            <filter id="shBig" x="-20%" y="-150%" width="140%" height="400%"><feGaussianBlur stdDeviation="16"/></filter>
+            <filter id="shTight" x="-40%" y="-200%" width="180%" height="500%"><feGaussianBlur stdDeviation="5"/></filter>
+          </defs>
+          <g fill="#2e0d18">
+            <ellipse cx="545" cy="772" rx="480" ry="38" opacity=".17" filter="url(#shBig)"/>
+            <ellipse cx="1055" cy="714" rx="200" ry="24" opacity=".2" filter="url(#shBig)"/>
+            <g opacity=".5" filter="url(#shTight)">
+              <ellipse cx="208" cy="784" rx="62" ry="10"/>
+              <ellipse cx="474" cy="814" rx="62" ry="10"/>
+              <ellipse cx="856" cy="727" rx="50" ry="8"/>
+              <ellipse cx="945" cy="706" rx="48" ry="8"/>
+              <ellipse cx="1118" cy="727" rx="52" ry="9"/>
+              <ellipse cx="1172" cy="697" rx="42" ry="7"/>
+            </g>
+          </g>
+        </svg>
         <img class="bed-img" src="assets/icu-bed.webp" alt="سرير عناية مركزة متكامل بأجهزته" width="1200" height="818" decoding="async" fetchpriority="high">
         <div class="chips" id="chips"></div>
       </div>
     </section>
 
     <section class="stats">
-      <article class="total" aria-live="polite">
+      <article class="total">
         <p class="lbl">إجمالي ما تم جمعه</p>
-        <div class="tot-row">
-          <div class="tot-c"><p class="big"><span id="amt">0</span></p><span class="u">جنيه</span></div>
+        <div class="tot-row" aria-live="polite">
+          <div class="tot-c"><p class="big"><span class="cur">جنيه</span><span id="amt">0</span></p></div>
           <div class="tot-c"><p class="big"><span id="pct">0</span><i>%</i></p><span class="u">من إجمالي المبلغ المستهدف</span></div>
         </div>
         <div class="bar" id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="نسبة ما تم جمعه"><i id="barFg"></i></div>
         <p class="note">قد يستغرق تحديث رقم التبرعات بعض الوقت.</p>
-      </article>
 
-      <article class="donors">
-        <div class="donors-h"><h2>أحدث التبرعات</h2><span class="cnt" id="dcnt"></span></div>
-        <div class="dl-wrap">
-          <ol class="dl" id="dl" tabindex="0" aria-label="قائمة التبرعات"></ol>
-          <button type="button" class="dl-down" id="dlDown" aria-label="عرض باقي المتبرعين" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="donors">
+          <div class="donors-h"><h2>أحدث التبرعات</h2><span class="cnt" id="dcnt"></span></div>
+          <div class="dl-wrap">
+            <ol class="dl" id="dl" tabindex="0" aria-label="قائمة التبرعات"></ol>
+            <button type="button" class="dl-down" id="dlDown" aria-label="عرض باقي المتبرعين" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          </div>
+          <p class="empty" id="dEmpty" hidden>كن أول من يساهم ✨</p>
         </div>
-        <p class="empty" id="dEmpty" hidden>كن أول من يساهم ✨</p>
       </article>
     </section>
 
