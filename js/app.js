@@ -36,21 +36,28 @@ function demo(a,p){const d=demoLoad(),now=Date.now();
  return demoView(d,true)}
 async function call(a,p){if(!CFG.backend)return demo(a,p||{});
  const r=await fetch(CFG.backend,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action:a,event:EV},p||{}))});return r.json()}
-async function getPub(){if(!CFG.backend)return demo('pub');const u=CFG.backend+(CFG.backend.includes('?')?'&':'?')+'event='+encodeURIComponent(EV)+'&t='+Date.now();const r=await fetch(u);return r.json()}
+async function getPub(){if(!CFG.backend)return demo('pub');
+ if(window.__pub){const p=window.__pub;window.__pub=null;try{const r=await p;if(r&&r.ok)return r}catch(e){}}   /* الطلب اللي بدأ من <head> */
+ const u=CFG.backend+(CFG.backend.includes('?')?'&':'?')+'event='+encodeURIComponent(EV)+'&t='+Date.now();const r=await fetch(u);return r.json()}
 
 /* ================= state ================= */
 let KEY='';try{KEY=sessionStorage.getItem('aud_charity_key')||''}catch(e){}
-let DATA=null,skew=0,timer=0,shown={amt:0,pct:0},lastN=0,lastCount=-1;
+let DATA=null,skew=0,timer=0,shown={amt:0,pct:0},lastN=0,lastCount=-1,lastSig='';
 const nowS=()=>Date.now()+skew;
 
-async function refresh(){let d;try{d=KEY?await call('adm',{key:KEY}):await getPub();if(KEY&&d&&!d.ok){KEY='';try{sessionStorage.removeItem('aud_charity_key')}catch(e){}d=await getPub()}}catch(e){return schedule()}
- if(d&&d.ok)apply(d);schedule()}
-function schedule(){clearTimeout(timer);let ms=(CFG.pollSeconds||20)*1000;
+async function refresh(){let d;try{d=KEY?await call('adm',{key:KEY}):await getPub();if(KEY&&d&&!d.ok){KEY='';try{sessionStorage.removeItem('aud_charity_key')}catch(e){}d=await getPub()}}catch(e){fail();return schedule()}
+ if(d&&d.ok){apply(d);if(!d.admin)saveCache(d)}else fail();schedule()}
+function fail(){if(!DATA){const t=$('#bootT');if(t)t.textContent='تعذّر الاتصال، بنحاول تاني…'}}
+/* أول فتح: لو في نسخة محفوظة من آخر زيارة والحدث شغال، الصفحة تظهر فورًا وبعدين الأرقام الجديدة تيجي فوقها */
+const CK='aud_pub_v1_'+EV;
+function saveCache(d){if(d.state!=='live')return;try{localStorage.setItem(CK,JSON.stringify(d))}catch(e){}}
+function loadCache(){if(KEY||!CFG.backend)return;try{const d=JSON.parse(localStorage.getItem(CK));if(d&&d.ok&&d.state==='live'&&Date.now()<d.end+GRACE)apply(Object.assign({},d,{now:Date.now()}))}catch(e){}}
+function schedule(){clearTimeout(timer);let ms=DATA?(CFG.pollSeconds||20)*1000:4000;
  if(DATA){const n=nowS(),c=DATA;if(c.state==='before'&&c.start)ms=Math.min(ms,Math.max(500,c.start-n+400));if(c.state==='live'&&c.end)ms=Math.min(ms,Math.max(500,c.end+GRACE-n+400))}
  timer=setTimeout(()=>{if(document.hidden)schedule();else refresh()},Math.min(ms,2147e3))}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
 
-function apply(d){skew=(d.now||Date.now())-Date.now();DATA=d;const adm=!!d.admin;$('#admPill').hidden=!adm;
+function apply(d){const b=$('#boot');if(b)b.hidden=true;skew=(d.now||Date.now())-Date.now();DATA=d;const adm=!!d.admin;$('#admPill').hidden=!adm;
  if(adm||d.state==='live')live(d);else gate(d);adminUI(d)}
 
 /* ================= gate (before / after) ================= */
@@ -69,10 +76,11 @@ function note(d){const e=$('#eventNote');if(!d.start||!d.end){e.hidden=true;retu
  e.innerHTML=`حدثٌ لمدة <b>${DW[n]||n+' أيام'}</b>، من يوم <b>${dayName(d.start)}</b> إلى يوم <b>${dayName(d.end)}</b>. نحاول خلاله أن نجمع أكبر قدرٍ ممكن من التبرعات قبل بداية السنة الجديدة.`}
 function donors(d){const dl=$('#dl'),list=d.donors||[],adm=!!d.admin,cnt=d.count!=null?d.count:list.length;
  $('#dcnt').textContent=!cnt?'':cnt===1?'متبرع واحد':cnt===2?'متبرعان':`${cnt} ${cnt>10?'متبرعًا':'متبرعين'}`;$('#dEmpty').hidden=!!list.length;
- const fresh=lastCount>=0&&cnt>lastCount;dl.replaceChildren();
+ const sig=(adm?'a':'p')+cnt+'|'+list.map(x=>x.n+':'+x.a).join();if(sig===lastSig){lastCount=cnt;return}lastSig=sig;   /* مفيش تغيير: متعيدش بناء القايمة */
+ const fresh=lastCount>=0&&cnt>lastCount,frag=document.createDocumentFragment();
  list.forEach(x=>{const li=document.createElement('li');if(fresh&&x.n>lastN)li.classList.add('new');
   li.innerHTML=`<span class="n">#${x.n}</span><span class="a"><small>جنيه</small><span>${fmt(x.a)}</span></span>`;
-  if(adm&&x.id){const b=document.createElement('button');b.type='button';b.className='x';b.textContent='✕';b.title='حذف هذا التبرع';b.onclick=()=>delDonation(x);li.append(b)}dl.append(li)});
+  if(adm&&x.id){const b=document.createElement('button');b.type='button';b.className='x';b.textContent='✕';b.title='حذف هذا التبرع';b.onclick=()=>delDonation(x);li.append(b)}frag.append(li)});dl.replaceChildren(frag);
  lastN=list.length?Math.max(...list.map(x=>x.n)):0;lastCount=cnt;if(fresh)dl.scrollTop=0;listArrow()}
 function listArrow(){const dl=$('#dl'),more=dl.scrollHeight-dl.scrollTop-dl.clientHeight>10;$('#dlDown').hidden=!more;dl.classList.toggle('end',!more)}
 $('#dl').addEventListener('scroll',listArrow,{passive:true});addEventListener('resize',listArrow);
@@ -116,5 +124,5 @@ $('#setF').onsubmit=async e=>{e.preventDefault();const started=DATA&&DATA.starte
  if(r&&r.ok){$('#setE').hidden=true;apply(r);fillSettings(r);toast('تم حفظ الإعدادات')}else setErr(r?(ERR[r.error]||'تعذّر الحفظ'):'تعذّر الاتصال')};
 function setErr(m){const e=$('#setE');e.textContent=m;e.hidden=false}
 
-refresh();
+loadCache();refresh();
 })();

@@ -8,8 +8,16 @@
 <meta name="theme-color" content="#6b1a2e">
 <link rel="icon" href="assets/badge-logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Montserrat (أرقام/لاتيني) + Tajawal (عربي احتياطي) لحد ما تحط ملفات Montserrat Arabic في fonts/ -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap">
+<link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<link rel="preload" as="image" href="assets/icu-bed-960.webp" imagesrcset="assets/icu-bed-640.webp 640w, assets/icu-bed-960.webp 960w, assets/icu-bed.webp 1200w" imagesizes="(max-width:900px) 100vw, 640px" fetchpriority="high">
+<!-- الخطوط من غير ما تعطّل ظهور الصفحة: Montserrat (أرقام/لاتيني) + Tajawal (عربي احتياطي) لحد ما تحط ملفات Montserrat Arabic في fonts/ -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap"></noscript>
+<script src="js/config.js"></script>
+<script>/* بدء طلب الأرقام فورًا، بالتوازي مع تحميل الصفحة (app.js بيستلم النتيجة) */
+(function(){var C=window.CHARITY||{};try{if(!C.backend||sessionStorage.getItem('aud_charity_key'))return}catch(e){return}
+var ev=/^[\w-]{1,40}$/.test(C.eventId||'')?C.eventId:'event-1';
+window.__pub=fetch(C.backend+(C.backend.indexOf('?')>-1?'&':'?')+'event='+encodeURIComponent(ev)+'&t='+Date.now()).then(function(r){return r.json()});window.__pub.catch(function(){})})();</script>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -22,6 +30,8 @@
 </header>
 
 <main id="app">
+  <!-- شاشة تحميل خفيفة لحد ما أول رد يوصل -->
+  <section id="boot" class="boot" aria-live="polite"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><p id="bootT">جاري التحميل…</p></section>
   <!-- قبل / بعد الحدث: رسالة كبيرة بس -->
   <section id="gate" class="gate" hidden aria-live="polite">
     <div class="gate-in"><p class="gate-t" id="gateT"></p><p class="gate-s" id="gateS"></p></div>
@@ -54,7 +64,7 @@
             </g>
           </g>
         </svg>
-        <img class="bed-img" src="assets/icu-bed.webp" alt="سرير عناية مركزة متكامل بأجهزته" width="1200" height="818" decoding="async" fetchpriority="high">
+        <img class="bed-img" src="assets/icu-bed-960.webp" srcset="assets/icu-bed-640.webp 640w, assets/icu-bed-960.webp 960w, assets/icu-bed.webp 1200w" sizes="(max-width:900px) 100vw, 640px" alt="سرير عناية مركزة متكامل بأجهزته" width="1200" height="818" decoding="async" fetchpriority="high">
         <div class="chips" id="chips"></div>
       </div>
     </section>
@@ -114,10 +124,9 @@
   </div>
 </aside>
 
-<footer class="foot"><button type="button" class="foot-a" id="admLink" aria-label="دخول الأدمن">·</button><span> طب الأزهر دمياط · دفعة 28 بنين - 7 بنات</span></footer>
+<footer class="foot"><button type="button" class="foot-a" id="admLink" aria-label="دخول الأدمن">·</button><span>طب الأزهر دمياط · دفعة 28</span></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/config.js"></script>
-<script src="js/app.js"></script>
+<script src="js/app.js" defer></script>
 </body>
 </html>

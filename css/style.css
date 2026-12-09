@@ -1,8 +1,8 @@
 /* الخط: Montserrat Arabic. حط ملفاته في fonts/ (شوف fonts/README.txt)؛ لحد ما تحطها بيشتغل Montserrat للأرقام والحروف اللاتينية + Tajawal للعربي (الاتنين بيتحملوا من Google Fonts) */
-@font-face{font-family:'Montserrat Arabic';font-weight:400;font-display:swap;src:local('Montserrat Arabic Regular'),local('MontserratArabic-Regular'),url('../fonts/MontserratArabic-Regular.woff2') format('woff2'),url('../fonts/MontserratArabic-Regular.otf') format('opentype'),url('../fonts/MontserratArabic-Regular.ttf') format('truetype')}
-@font-face{font-family:'Montserrat Arabic';font-weight:500;font-display:swap;src:local('Montserrat Arabic Medium'),local('MontserratArabic-Medium'),url('../fonts/MontserratArabic-Medium.woff2') format('woff2'),url('../fonts/MontserratArabic-Medium.otf') format('opentype'),url('../fonts/MontserratArabic-Medium.ttf') format('truetype')}
-@font-face{font-family:'Montserrat Arabic';font-weight:600;font-display:swap;src:local('Montserrat Arabic SemiBold'),local('MontserratArabic-SemiBold'),url('../fonts/MontserratArabic-SemiBold.woff2') format('woff2'),url('../fonts/MontserratArabic-SemiBold.otf') format('opentype'),url('../fonts/MontserratArabic-SemiBold.ttf') format('truetype')}
-@font-face{font-family:'Montserrat Arabic';font-weight:700;font-display:swap;src:local('Montserrat Arabic Bold'),local('MontserratArabic-Bold'),url('../fonts/MontserratArabic-Bold.woff2') format('woff2'),url('../fonts/MontserratArabic-Bold.otf') format('opentype'),url('../fonts/MontserratArabic-Bold.ttf') format('truetype')}
+@font-face{font-family:'Montserrat Arabic';font-weight:400;font-display:swap;src:local('Montserrat Arabic Regular'),local('MontserratArabic-Regular'),url('../fonts/MontserratArabic-Regular.woff2') format('woff2')}
+@font-face{font-family:'Montserrat Arabic';font-weight:500;font-display:swap;src:local('Montserrat Arabic Medium'),local('MontserratArabic-Medium'),url('../fonts/MontserratArabic-Medium.woff2') format('woff2')}
+@font-face{font-family:'Montserrat Arabic';font-weight:600;font-display:swap;src:local('Montserrat Arabic SemiBold'),local('MontserratArabic-SemiBold'),url('../fonts/MontserratArabic-SemiBold.woff2') format('woff2')}
+@font-face{font-family:'Montserrat Arabic';font-weight:700;font-display:swap;src:local('Montserrat Arabic Bold'),local('MontserratArabic-Bold'),url('../fonts/MontserratArabic-Bold.woff2') format('woff2')}
 
 :root{--iv:#fbf4e9;--cr:#f4e6d2;--bg:#ead7bd;--pk:#f3cfd0;--wine:#6b1a2e;--bur:#8f2440;--gold:#c8a25a;--or:#e58a50;--ink:#3a1f26;--e:cubic-bezier(.22,.8,.24,1);
  --sans:'Montserrat Arabic','Montserrat','Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;--serif:'Montserrat Arabic','Montserrat','Tajawal',system-ui,sans-serif;
@@ -18,16 +18,15 @@ img{display:block;max-width:100%}
 
 /* background: slow, soft colour blobs */
 .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.bg i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:drift 22s ease-in-out infinite alternate}
-.bg .b1{width:46vmax;height:46vmax;background:#e9a3ae;top:-14vmax;right:-12vmax}
-.bg .b2{width:38vmax;height:38vmax;background:#f1d28f;bottom:-12vmax;left:-10vmax;animation-delay:-8s}
-.bg .b3{width:28vmax;height:28vmax;background:#c9708a;top:42%;left:30%;opacity:.28;animation-delay:-14s}
-@keyframes drift{to{transform:translate3d(6vmax,4vmax,0) scale(1.15)}}
+.bg i{position:absolute;border-radius:50%;opacity:.6}
+.bg .b1{width:62vmax;height:62vmax;background:radial-gradient(closest-side,#e9a3ae,#e9a3ae00);top:-24vmax;right:-22vmax}
+.bg .b2{width:54vmax;height:54vmax;background:radial-gradient(closest-side,#f1d28f,#f1d28f00);bottom:-22vmax;left:-20vmax}
+.bg .b3{width:40vmax;height:40vmax;background:radial-gradient(closest-side,#c9708a,#c9708a00);top:36%;left:24%;opacity:.3}
 
 /* glass */
-.glass{background:var(--glass);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--glass-b);box-shadow:0 24px 60px #6b1a2e24,0 2px 0 #fff9 inset,0 -1px 0 #8f244014 inset;border-radius:26px}
+.glass{background:var(--glass);border:1px solid var(--glass-b);box-shadow:0 24px 60px #6b1a2e24,0 2px 0 #fff9 inset,0 -1px 0 #8f244014 inset;border-radius:26px}
 
-.top{position:sticky;top:10px;z-index:40;display:flex;align-items:center;gap:12px;width:min(1180px,calc(100% - 24px));margin:10px auto 0;padding:8px 16px 8px 12px;border-radius:99px}
+.top{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);position:sticky;top:10px;z-index:40;display:flex;align-items:center;gap:12px;width:min(1180px,calc(100% - 24px));margin:10px auto 0;padding:8px 16px 8px 12px;border-radius:99px}
 .logo{width:40px;height:40px;border-radius:50%;object-fit:cover}
 .top-t{display:flex;flex-direction:column;line-height:1.25;margin-inline-end:auto}.top-t b{font:700 16px var(--serif);color:var(--wine)}.top-t small{font-size:12px;opacity:.7}
 .pill{padding:5px 12px;border-radius:99px;background:var(--wine);color:#fff;font:700 12px var(--sans)}
@@ -94,7 +93,7 @@ h2{font-size:clamp(1.55rem,3vw,2rem)}
 .floor{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
 .bed-img{position:relative;z-index:1;width:100%;height:auto;filter:drop-shadow(0 3px 5px #4a162222)}
 .chips{position:absolute;inset:0;z-index:2;pointer-events:none}
-.chip{--r:0deg;--dur:6.5s;--dl:0s;position:absolute;width:clamp(150px,31%,224px);display:flex;gap:10px;align-items:flex-start;padding:12px 15px;border-radius:18px;background:linear-gradient(145deg,#ffffffe3,#fff8efb8);-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3);border:1px solid #ffffffd9;box-shadow:0 16px 32px #4a162230,0 1px 0 #fff inset;font:700 14px/1.7 var(--sans);color:var(--wine);transform:rotate(var(--r));animation:floaty var(--dur) ease-in-out var(--dl) infinite}
+.chip{--r:0deg;--dur:6.5s;--dl:0s;position:absolute;width:clamp(150px,31%,224px);display:flex;gap:10px;align-items:flex-start;padding:12px 15px;border-radius:18px;background:linear-gradient(145deg,#fffffff0,#fff8efe0);border:1px solid #ffffffd9;will-change:transform;box-shadow:0 16px 32px #4a162230,0 1px 0 #fff inset;font:700 14px/1.7 var(--sans);color:var(--wine);transform:rotate(var(--r));animation:floaty var(--dur) ease-in-out var(--dl) infinite}
 .chip::before{content:'';flex:none;width:8px;height:8px;margin-top:10px;border-radius:50%;background:var(--gold)}
 .chip:nth-child(1){top:-3%;right:1%;--r:2deg;--dur:6.4s}
 .chip:nth-child(2){top:-4%;left:3%;--r:-2.5deg;--dur:7.3s;--dl:-2.2s}
@@ -127,7 +126,7 @@ h2{font-size:clamp(1.55rem,3vw,2rem)}
 .dl-wrap{--row:36px;--gap:6px;position:relative;margin-bottom:6px}
 .dl{list-style:none;margin:0;padding:0 2px;max-height:calc(var(--row)*3 + var(--gap)*2);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c8a25a88 transparent;display:flex;flex-direction:column;gap:var(--gap)}
 .dl::-webkit-scrollbar{width:5px}.dl::-webkit-scrollbar-thumb{background:#c8a25a80;border-radius:9px}
-.dl li{flex:none;height:var(--row);display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:12px;background:#ffffff16;border:1px solid #ffffff22;animation:itemIn .7s var(--e) both}
+.dl li{flex:none;height:var(--row);display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:12px;background:#ffffff16;border:1px solid #ffffff22;content-visibility:auto;contain-intrinsic-size:auto 36px}
 .dl li.new{animation:itemIn .8s var(--e) both,glow 2.4s ease-out}
 @keyframes itemIn{from{opacity:0;transform:translateY(-12px) scale(.97)}}
 @keyframes glow{0%{box-shadow:0 0 0 0 #c8a25a}100%{box-shadow:0 0 0 14px #c8a25a00}}
@@ -143,7 +142,7 @@ h2{font-size:clamp(1.55rem,3vw,2rem)}
 /* ----- أرقام التبرع ----- */
 .pay{margin-top:40px}.pay h2{font-size:clamp(1.7rem,3.6vw,2.4rem);margin-bottom:18px}
 .paygrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.pcard{position:relative;container-type:inline-size;display:flex;align-items:center;gap:14px;padding:25px 24px 25px 14px;text-align:start;border-radius:28px;background:linear-gradient(135deg,#fffffff0,#fff4ecb0);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border:1.5px solid #ffffffe6;box-shadow:0 14px 34px #6b1a2e1f,0 1px 0 #fff inset;transition:transform .35s var(--e),box-shadow .35s;overflow:hidden}
+.pcard{position:relative;container-type:inline-size;display:flex;align-items:center;gap:14px;padding:25px 24px 25px 14px;text-align:start;border-radius:28px;background:linear-gradient(135deg,#fffffff2,#fff4ecd6);border:1.5px solid #ffffffe6;box-shadow:0 14px 34px #6b1a2e1f,0 1px 0 #fff inset;transition:transform .35s var(--e),box-shadow .35s;overflow:hidden}
 .pcard::before{content:'';position:absolute;inset-block:0;inset-inline-start:0;width:8px;background:var(--bc)}
 .pcard:hover,.pcard:focus-visible{transform:translateY(-5px);box-shadow:0 22px 44px #6b1a2e33,0 1px 0 #fff inset}
 .pic{flex:none;width:clamp(50px,21.6cqw,68px);aspect-ratio:1;border-radius:30%;display:grid;place-items:center;background:var(--bc);box-shadow:0 10px 20px color-mix(in srgb,var(--bc) 42%,transparent)}
@@ -181,6 +180,12 @@ h2{font-size:clamp(1.55rem,3vw,2rem)}
 .sheet .sh-sub{color:var(--gold);opacity:1;font-size:16px;margin:2px 0 12px}
 .sheet .sh-a{margin-top:14px}
 
+/* ===== boot loader ===== */
+.boot{min-height:calc(100vh - 150px);display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;color:var(--bur);font:600 16px var(--sans)}
+.dots{display:flex;gap:8px}.dots i{width:11px;height:11px;border-radius:50%;background:var(--bur);animation:dot 1s ease-in-out infinite both}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,80%,100%{opacity:.25;transform:scale(.7)}40%{opacity:1;transform:scale(1)}}
+
 /* ===== responsive ===== */
 @media(max-width:1000px){.paygrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.pcard{gap:12px;padding:14px 20px 14px 12px;border-radius:22px}.pic{width:48px}.pn b{font-size:13.5px}.pn .num{font-size:19px}.pc{font-size:12.5px}.paygrid{gap:12px}}
@@ -194,4 +199,4 @@ h2{font-size:clamp(1.55rem,3vw,2rem)}
  .chip:nth-child(4){top:auto;bottom:-30px;left:0}
  .total{padding:16px 12px 14px}.tot-c{padding:0 6px}
  .paygrid{grid-template-columns:1fr}.admin{left:6px;bottom:6px;width:calc(100% - 12px)}}
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.bg i{animation:none}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
